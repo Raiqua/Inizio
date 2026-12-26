@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Georgia, 'Times New Roman', serif;
+  --color-bg: #f2f5ef;
+  --color-surface: #ffffff;
+  --color-field: #e6ebe1;
+  --color-accent: #596155;
+  --color-mint: #3f6b4b;
+  --color-muted: #6f766a;
+  --color-amber-300: #a45a1a;
+  --color-red-400: #a94442;
+}
+
+body { background: var(--color-bg); color: #333; min-height: 100vh; }
+
+h1 { font-weight: 400; color: #596155; font-size: 1.9rem; }
+h2 { color: #596155; }
+
+.bg-surface { border: 1px solid #ddd; }
+header.bg-surface { border-width: 0 0 1px; border-color: #ccc; background: var(--color-bg); }
+
+.bg-accent { color: #fff; }
+
+.input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  padding: 9px;
+  color: #333;
+  font: inherit;
+}
+.input::placeholder { color: #999; }
+.input:focus { outline: 2px solid var(--color-accent); outline-offset: -1px; }
+
+.btn {
+  background: #596155;
+  color: #fff !important;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  text-align: center;
+  display: inline-block;
+}
+.btn:hover { background: #474e43; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-ghost {
+  background: #fff;
+  color: #596155 !important;
+  border: 1px solid #596155;
+  border-radius: 5px;
+  padding: 9px 20px;
+  cursor: pointer;
+  text-align: center;
+  display: inline-block;
+}
+.btn-ghost:hover { background: var(--color-field); }
+.btn-danger { color: #a94442 !important; border-color: #a94442; }
+.chip {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  background: #f2f5ef;
+  color: #596155;
+}
+
+/* scrolling picture strip from the old home page */
+.marquee-container { overflow: hidden; width: 100%; white-space: nowrap; background-color: bisque; margin-top: 25px; }
+.marquee-track { display: inline-flex; animation: scroll 40s linear infinite; padding: 0 1rem; }
+.marquee-content { display: inline-flex; padding: 0 1rem; }
+.marquee-content img { height: 400px; width: auto; max-width: none; flex-shrink: 0; padding: 16px; }
+.marquee-container:hover .marquee-track { animation-play-state: paused; }
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@media (max-width: 600px) { .marquee-content img { height: 240px; } }
+
+.site-footer { display: flex; justify-content: space-around; text-align: center; margin-top: 40px; padding: 24px 20px; background: #596155; color: #fff; }
+.site-footer a { color: #fff; display: block; }
